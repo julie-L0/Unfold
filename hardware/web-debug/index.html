@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unfold Hardware Debug</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-label="gesture preview">
+        <div class="breathing-field" id="breathingField">
+          <div class="ring ring-a"></div>
+          <div class="ring ring-b"></div>
+          <div class="ring ring-c"></div>
+          <article class="ritual-card" id="ritualCard">
+            <p class="card-kicker">Gesture Preview</p>
+            <h1 id="cardTitle">等待手势</h1>
+            <p class="card-subtitle" id="cardSubtitle">左 / 右 / 上用于推演选择，补充模式中上进入输入，下提交文字。</p>
+          </article>
+        </div>
+        <div class="choice-label choice-left" id="choiceLeft">选择一</div>
+        <div class="choice-label choice-right" id="choiceRight">选择二</div>
+        <div class="choice-label choice-up" id="choiceUp">选择三 / 补充</div>
+      </section>
+
+      <aside class="panel" aria-label="hardware controls">
+        <header>
+          <p class="eyebrow">Unfold Hardware</p>
+          <h2>调试台</h2>
+        </header>
+
+        <section class="control-block">
+          <h3>手势模式</h3>
+          <div class="segmented" role="group" aria-label="gesture mode">
+            <button class="segment active" type="button" data-mode="choice">推演选择</button>
+            <button class="segment" type="button" data-mode="supplemental_input">补充输入</button>
+          </div>
+          <p class="hint">键盘方向键也可触发。推演模式中，下方向不会确认。</p>
+        </section>
+
+        <section class="control-block">
+          <h3>手势速度</h3>
+          <label class="range-row">
+            <span>speed</span>
+            <input id="speedInput" type="range" min="0" max="1100" value="680" step="10" />
+            <output id="speedOutput">680</output>
+          </label>
+          <div class="button-grid">
+            <button type="button" data-gesture="left">Left</button>
+            <button type="button" data-gesture="up">Up</button>
+            <button type="button" data-gesture="right">Right</button>
+            <button type="button" data-gesture="down">Down</button>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <h3>补充文字</h3>
+          <textarea id="supplementText" rows="4" placeholder="上滑进入补充态后，下滑等价于点击勾提交。"></textarea>
+          <p class="hint" id="inputModeStatus">当前未进入补充输入态。</p>
+        </section>
+
+        <section class="control-block">
+          <h3>心率引导</h3>
+          <label class="range-row">
+            <span>bpm</span>
+            <input id="bpmInput" type="range" min="50" max="130" value="82" step="1" />
+            <output id="bpmOutput">82</output>
+          </label>
+          <label class="range-row">
+            <span>baseline</span>
+            <input id="baselineInput" type="range" min="55" max="100" value="76" step="1" />
+            <output id="baselineOutput">76</output>
+          </label>
+          <label class="range-row">
+            <span>variability</span>
+            <input id="variabilityInput" type="range" min="0" max="30" value="7" step="1" />
+            <output id="variabilityOutput">7</output>
+          </label>
+          <label class="select-row">
+            <span>signal</span>
+            <select id="signalQualityInput">
+              <option value="good">good</option>
+              <option value="ok" selected>ok</option>
+              <option value="poor">poor</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="control-block event-block">
+          <h3>事件输出</h3>
+          <pre id="eventLog">{}</pre>
+        </section>
+      </aside>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
